@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hermod Equipment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ef;
+    --surface: #ffffff;
+    --text: #1c1b19;
+    --muted: #5f5b54;
+    --accent: #d62828;
+    --accent-ink: #ffffff;
+    --dark: #1c1b19;
+    --dark-text: #f5f3ef;
+    --border: #e2ded6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141311; --surface: #1f1d1a; --text: #f0ede7; --muted: #a8a399;
+      --dark: #0c0b0a; --border: #2e2b27;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141311; --surface: #1f1d1a; --text: #f0ede7; --muted: #a8a399;
+    --dark: #0c0b0a; --border: #2e2b27;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Archivo", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+  /* Nav */
+  header { position: sticky; top: 0; z-index: 10; background: var(--dark); color: var(--dark-text); }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 800; letter-spacing: .04em; display: flex; align-items: center; gap: 10px; }
+  .logo span { width: 14px; height: 14px; background: var(--accent); transform: rotate(45deg); display: inline-block; }
+  .links { display: flex; gap: 28px; font-size: .95rem; }
+  .links a:hover { color: var(--accent); }
+  @media (max-width: 640px) { .links { display: none; } }
+
+  .btn { display: inline-block; padding: 14px 26px; font-weight: 600; border-radius: 4px; transition: transform .15s, opacity .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-ghost { border: 2px solid currentColor; }
+
+  /* Hero */
+  .hero { background: linear-gradient(160deg, var(--dark) 0%, #4a1212 100%); color: var(--dark-text); padding: 96px 0 112px; position: relative; overflow: hidden; }
+  .hero::after { content: ""; position: absolute; right: -120px; bottom: -120px; width: 420px; height: 420px; border: 60px solid var(--accent); opacity: .12; transform: rotate(45deg); }
+  .eyebrow { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; font-weight: 800; margin: 16px 0 20px; max-width: 14ch; }
+  .hero p { font-size: 1.15rem; max-width: 52ch; opacity: .85; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: -48px; position: relative; z-index: 2; }
+  .stat { background: var(--surface); padding: 28px; }
+  .stat b { display: block; font-size: 2rem; font-weight: 800; }
+  .stat small { color: var(--muted); }
+
+  section { padding: 88px 0; }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800; line-height: 1.15; margin: 10px 0 40px; max-width: 22ch; }
+
+  /* Products */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 28px; transition: border-color .2s; }
+  .card:hover { border-color: var(--accent); }
+  .icon { width: 48px; height: 48px; border-radius: 6px; background: var(--accent); display: grid; place-items: center; margin-bottom: 18px; }
+  .icon svg { width: 26px; height: 26px; stroke: var(--accent-ink); fill: none; stroke-width: 2; }
+  .card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: .95rem; }
+
+  /* Why */
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 800px) { .why { grid-template-columns: 1fr; } }
+  .why ul { list-style: none; display: grid; gap: 22px; }
+  .why li { padding-left: 22px; border-left: 3px solid var(--accent); }
+  .why li strong { display: block; }
+  .why li span { color: var(--muted); }
+
+  /* CTA */
+  .cta { background: var(--accent); color: var(--accent-ink); text-align: center; }
+  .cta h2 { margin: 0 auto 16px; }
+  .cta p { max-width: 50ch; margin: 0 auto 32px; }
+  .cta .btn { background: var(--accent-ink); color: var(--accent); }
+
+  footer { background: var(--dark); color: var(--dark-text); padding: 40px 0; font-size: .9rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; opacity: .8; }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo"><span></span>HERMOD</a>
+    <div class="links">
+      <a href="#equipment">Equipment</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="btn btn-primary" style="padding:10px 18px">Get a Quote</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Heavy Mining Equipment</div>
+    <h1>Built to move mountains.</h1>
+    <p>Rugged excavators, haul trucks, drills and crushers engineered for the toughest sites on earth — backed by 24/7 field support.</p>
+    <div class="ctas">
+      <a href="#equipment" class="btn btn-primary">Explore Equipment</a>
+      <a href="#contact" class="btn btn-ghost">Talk to an Expert</a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>35+</b><small>Months in the field</small></div>
+    <div class="stat"><b>4,200</b><small>Machines deployed</small></div>
+    <div class="stat"><b>60</b><small>Countries served</small></div>
+    <div class="stat"><b>24/7</b><small>Parts &amp; service</small></div>
+  </div>
+</div>
+
+<section id="equipment">
+  <div class="wrap">
+    <div class="eyebrow">My Equipment</div>
+    <h2>Machines for every stage of the operation</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 18h10l2-5h4l2 5M5 18v-4l5-7 4 3"/><circle cx="6" cy="19" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></div>
+        <h3>Excavators</h3>
+        <p>High-capacity hydraulic excavators from 40 to 400 tonnes for open-pit operations.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M2 16V8h12v8M14 11h4l3 3v2h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div>
+        <h3>Haul Trucks</h3>
+        <p>Rigid and articulated haulers with payloads up to 320 tonnes and smart fleet telemetry.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2v14M8 6h8M9 16l3 6 3-6z"/></svg></div>
+        <h3>Drill Rigs</h3>
+        <p>Rotary and down-the-hole rigs delivering precise blast-hole drilling in hard rock.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16l-4 8H8z"/><path d="M8 12v4h8v-4M10 20h4"/></svg></div>
+        <h3>Crushers &amp; Screens</h3>
+        <p>Mobile and stationary crushing plants that keep material flowing at peak throughput.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" style="padding-top:0">
+  <div class="wrap why">
+    <div>
+      <div class="eyebrow">Why Hermod</div>
+      <h2>Uptime is everything. We engineer for it.</h2>
+      <p style="color:var(--muted)">Every machine is designed around one goal: keeping your site productive. From procurement to decommissioning, our team is with you for the full life of the equipment.</p>
+    </div>
+    <ul>
+      <li><strong>Field-proven durability</strong><span>Tested in extreme heat, cold and altitude before it ever reaches you.</span></li>
+      <li><strong>Global parts network</strong><span>Regional depots ship critical components within 48 hours.</span></li>
+      <li><strong>Safety first</strong><span>Collision avoidance, operator monitoring and certified compliance built in.</span></li>
+      <li><strong>Flexible financing</strong><span>Purchase, lease or rent-to-own options tailored to your project.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact" class="cta">
+  <div class="wrap">
+    <h2>Ready to power your next project?</h2>
+    <p>Tell us about your site and our specialists will recommend the right fleet — usually within one business day.</p>
+    <a href="mailto:sales@example.com" class="btn">Request a Quote</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Hermod Equipment Co.</span>
+    <span>sales@example.com · +1 (555) 010-2040</span>
+  </div>
+</footer>
+
+</body>
+</html>
