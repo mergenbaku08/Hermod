@@ -50,7 +50,9 @@
 
   /* Hero */
   .hero { background: linear-gradient(160deg, var(--dark) 0%, #4a1212 100%); color: var(--dark-text); padding: 96px 0 112px; position: relative; overflow: hidden; }
-  .hero::after { content: ""; position: absolute; right: -120px; bottom: -120px; width: 420px; height: 420px; border: 60px solid var(--accent); opacity: .12; transform: rotate(45deg); }
+  .mountains { position: absolute; right: 0; bottom: 0; width: 62%; height: 88%; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%); mask-image: linear-gradient(90deg, transparent, #000 25%); }
+  .hero .wrap { position: relative; z-index: 1; }
+  @media (max-width: 800px) { .mountains { width: 100%; height: 55%; opacity: .3; } }
   .eyebrow { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; }
   .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; font-weight: 800; margin: 16px 0 20px; max-width: 14ch; }
   .hero p { font-size: 1.15rem; max-width: 52ch; opacity: .85; }
@@ -107,6 +109,13 @@
 </header>
 
 <section class="hero">
+  <svg class="mountains" viewBox="0 0 800 450" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <path fill="#6b1d1d" opacity=".55" d="M0 450 190 220 260 280 400 110 520 250 640 160 800 300V450Z"/>
+    <path fill="#8f2222" d="M80 450 330 190 390 245 540 60 700 260 750 220 800 270V450Z"/>
+    <path fill="#f5f3ef" d="M540 60 601 136 575 128 557 150 536 125 512 140 486 127Z"/>
+    <path fill="#000" opacity=".22" d="M540 60 700 260 750 220 800 270V450H620L585 270 557 150 601 136Z"/>
+    <path fill="#2a0e0e" d="M0 450 170 350 260 385 420 290 540 390 660 330 800 400V450Z"/>
+  </svg>
   <div class="wrap">
     <div class="eyebrow">Heavy Mining Equipment</div>
     <h1>Built to move mountains.</h1>
